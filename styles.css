@@ -1,0 +1,411 @@
+:root {
+  --gold: #eba91b;
+  --gold-deep: #c48912;
+  --ink: #110e0b;
+  --cream: #f6efe4;
+  --cream-dim: #e4d3b8;
+  --panel: #231910;
+  --paper: #f7f1e6;
+  --paper-ink: #2a2118;
+  --line: rgba(235, 169, 27, 0.42);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--cream);
+  background: var(--ink);
+}
+
+.wash {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 42% at 50% -8%, rgba(235, 169, 27, 0.28), transparent 60%),
+    radial-gradient(ellipse 32% 28% at 100% 100%, rgba(224, 114, 61, 0.16), transparent 70%),
+    radial-gradient(ellipse 28% 24% at 0% 80%, rgba(235, 169, 27, 0.08), transparent 70%);
+  animation: wash 18s ease-in-out infinite alternate;
+}
+
+@keyframes wash {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(0, 18px, 0) scale(1.04); }
+}
+
+main {
+  position: relative;
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 36px 0 48px;
+}
+
+.mast { text-align: center; margin-bottom: 28px; }
+
+.org,
+.school {
+  margin: 0;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--cream-dim);
+}
+
+h1 {
+  margin: 8px 0 6px;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-weight: 500;
+  font-size: clamp(40px, 6vw, 68px);
+  line-height: 0.95;
+  color: var(--gold);
+}
+
+.lead {
+  margin: 18px auto 0;
+  max-width: 40rem;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--cream);
+}
+
+.lead p { margin: 0; }
+
+.lead .next {
+  margin-top: 12px;
+  color: var(--cream-dim);
+  font-size: 15px;
+}
+
+.stage {
+  perspective: 1600px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px 14px;
+  transform: rotateX(var(--rx, 5deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.45s var(--ease);
+}
+
+.card {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 22px;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.lift {
+  display: block;
+  animation: drift 6.2s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes drift {
+  from { transform: translateY(0); }
+  to { transform: translateY(-10px); }
+}
+
+.shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #2a211c;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.38);
+  outline: 1px solid rgba(235, 169, 27, 0.28);
+  outline-offset: -1px;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), outline-color 0.5s var(--ease);
+}
+
+.shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  transform: scale(1.02);
+  transition: transform 0.7s var(--ease);
+}
+
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 42px 12px 12px;
+  background: linear-gradient(transparent, rgba(14, 10, 8, 0.9));
+  color: var(--cream);
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.card:hover .lift,
+.card:focus-visible .lift,
+.card.is-picked .lift {
+  animation-play-state: paused;
+}
+
+.card:hover .shot,
+.card:focus-visible .shot,
+.card.is-picked .shot {
+  transform: translateY(-14px) scale(1.045);
+  outline-color: var(--gold);
+  box-shadow: 0 28px 44px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--gold);
+}
+
+.card:hover .shot img,
+.card.is-picked .shot img {
+  transform: scale(1.08);
+}
+
+.card.is-dim .shot,
+.grid:has(.card:hover) .card:not(:hover) .shot {
+  filter: saturate(0.78) brightness(0.74);
+}
+
+.letter {
+  width: min(480px, 100%);
+  margin: 28px auto 0;
+}
+
+.pass {
+  width: min(440px, calc(100% - 32px));
+  margin: 16vh auto auto;
+  color: var(--cream);
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+  background: var(--panel);
+  border-radius: 20px;
+  padding: 20px 18px 18px;
+  border: 1px solid rgba(235, 169, 27, 0.18);
+}
+
+.pass::backdrop { background: rgba(10, 7, 5, 0.72); }
+
+.gold:disabled { opacity: 0.65; cursor: wait; }
+
+.pass h2,
+.sheet h2 {
+  margin: 0 0 14px;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+.pass label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  color: var(--cream-dim);
+}
+
+.pass input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #120e0b;
+  color: var(--cream);
+  font: inherit;
+  font-size: 16px;
+  padding: 12px 14px;
+}
+
+.pass input:focus-visible,
+.gold:focus-visible,
+.quiet:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.err {
+  margin: 10px 0 0;
+  color: #ffd0c2;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.gold,
+.quiet {
+  font: inherit;
+  font-size: 15px;
+  border-radius: 999px;
+  padding: 11px 18px;
+  cursor: pointer;
+}
+
+.gold {
+  background: var(--gold);
+  color: #1a1208;
+  border: 0;
+  font-weight: 600;
+}
+
+.quiet {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--line);
+}
+
+.pass.is-shaking { animation: shake 0.36s linear; }
+
+@keyframes shake {
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+.letter { text-align: center; }
+
+.env {
+  position: relative;
+  width: min(100%, 460px);
+  margin: 8px auto 18px;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 420px);
+  margin: 0 auto;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border-radius: 14px;
+  padding: 34px 22px 22px;
+  text-align: left;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  transform: translateY(36px);
+  transition: transform 0.7s var(--ease);
+}
+
+.pocket {
+  position: relative;
+  z-index: 1;
+  height: 54px;
+  margin: -28px 10px 0;
+  background: linear-gradient(#f2c14e, #c48912);
+  clip-path: polygon(0 16px, 50% 0, 100% 16px, 100% 100%, 0 100%);
+  border-radius: 0 0 16px 16px;
+  transform: scaleY(0.4);
+  transform-origin: top center;
+  transition: transform 0.7s var(--ease);
+}
+
+.sheet h2,
+#body {
+  color: var(--paper-ink);
+}
+
+#body p {
+  margin: 0 0 12px;
+  font-family: Georgia, "Iowan Old Style", Palatino, serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+#body p:last-child { margin-bottom: 0; }
+
+.seal {
+  position: absolute;
+  top: -16px;
+  left: 18px;
+  width: 34px;
+  height: 34px;
+  margin: 0;
+  border-radius: 50%;
+  background: #8e2a3a;
+  color: var(--cream);
+  display: grid;
+  place-items: center;
+  font-family: Georgia, serif;
+  font-size: 16px;
+}
+
+.mini {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  float: right;
+  margin: 0 0 8px 12px;
+  border: 2px solid rgba(196, 137, 18, 0.7);
+}
+
+.letter.is-open .pocket {
+  transform: scaleY(1);
+}
+
+.letter.is-open .sheet {
+  transform: translateY(0);
+}
+
+.letter .quiet { margin-top: 8px; }
+
+.fine {
+  margin: 28px 0 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--cream-dim);
+}
+
+@media (max-width: 980px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  main { width: min(100% - 24px, 1120px); padding-top: 24px; }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    transform: none;
+  }
+  .caption { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wash,
+  .lift,
+  .pass.is-shaking {
+    animation: none;
+  }
+  .grid,
+  .shot,
+  .shot img,
+  .sheet {
+    transition: none;
+  }
+  .letter.is-open .pocket,
+  .letter.is-open .sheet,
+  .card:hover .shot,
+  .card.is-picked .shot {
+    transform: none;
+  }
+}

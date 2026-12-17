@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#110e0b">
+    <title>Beach Pride Events</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="wash" aria-hidden="true"></div>
+    <main id="app">
+      <header class="mast" id="mast">
+        <p class="org">Associated Students, Inc.</p>
+        <h1>Beach Pride Events</h1>
+        <p class="school">Cal State Long Beach</p>
+        <div class="lead" id="lead">
+          <p>I am not the best when it comes to words or conveying my feelings, but I just wanted to say my goodbyes to everyone. It may be a very basic message to everyone, but know that I mean what I say.</p>
+          <p class="next">Choose your portrait. A note is waiting inside.</p>
+        </div>
+      </header>
+
+      <div class="stage" id="stage">
+        <div class="grid" id="grid"></div>
+      </div>
+
+      <dialog class="pass" id="pass" aria-labelledby="pass-title">
+      <form id="pass-form">
+        <h2 id="pass-title">Open a note</h2>
+        <label for="pass-input">Password</label>
+        <input id="pass-input" name="note-password" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="pass-err">
+        <p class="err" id="pass-err" role="alert" hidden></p>
+        <div class="actions">
+          <button type="submit" class="gold" id="pass-open">Open note</button>
+          <button type="button" class="quiet" id="pass-close">Close</button>
+        </div>
+      </form>
+      </dialog>
+
+      <section class="letter" id="letter" hidden>
+        <div class="env" id="env">
+          <article class="sheet">
+            <p class="seal" id="seal" aria-hidden="true">A</p>
+            <img class="mini" id="mini" alt="">
+            <h2 id="dear">Dear friend,</h2>
+            <div id="body"></div>
+          </article>
+          <div class="pocket" aria-hidden="true"></div>
+        </div>
+        <button type="button" class="quiet" id="back">Back to the team</button>
+      </section>
+
+      <p class="fine">Portraits made with love. Thank you for everything.</p>
+    </main>
+    <script src="team.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
